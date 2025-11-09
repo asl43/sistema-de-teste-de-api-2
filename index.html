@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔗 Teste de API - Repositório de Links</title>
+<style>
+  body {
+    background: #0f1724;
+    color: #e2e8f0;
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #06b6d4;
+    margin-bottom: 20px;
+  }
+  button {
+    background: #06b6d4;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #0891b2;
+  }
+  pre {
+    background: #0b1220;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    max-height: 400px;
+  }
+  .log {
+    font-family: monospace;
+    white-space: pre-wrap;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+  <h1>🚀 Sistema de Teste - Repositório de Links</h1>
+
+  <p><b>API URL:</b></p>
+  <input id="apiUrl" value="https://script.google.com/macros/s/AKfycby0n-Vn3g2dLkKkADF4m1ZEum1aw1s79P6P5RqG1-kMvSXXAQi9DMIHj4pGRUDqUw/exec" 
+         style="width:100%;padding:8px;border-radius:6px;border:1px solid #333;background:#0b1220;color:#fff;">
+
+  <div style="margin-top:15px;">
+    <button onclick="testGet()">🔄 Testar GET</button>
+    <button onclick="testPost()">📤 Testar POST</button>
+    <button onclick="clearLog()">🧹 Limpar Log</button>
+  </div>
+
+  <h3>📜 Log:</h3>
+  <pre id="log" class="log"></pre>
+
+<script>
+const logBox = document.getElementById('log');
+const apiInput = document.getElementById('apiUrl');
+
+function log(msg) {
+  const time = new Date().toLocaleTimeString();
+  logBox.textContent += `[${time}] ${msg}\n`;
+  logBox.scrollTop = logBox.scrollHeight;
+}
+
+function clearLog() {
+  logBox.textContent = '';
+  log('🧭 Pronto para testar...');
+}
+
+async function testGet() {
+  const url = apiInput.value + '?action=getLinks';
+  log(`🔄 Testando GET...\n📍 URL: ${url}`);
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    log(`✅ Status: ${res.status}\n📦 Dados:\n${JSON.stringify(data, null, 2)}`);
+  } catch (err) {
+    log(`❌ ERRO no GET: ${err}`);
+  }
+}
+
+async function testPost() {
+  const url = apiInput.value;
+  const body = {
+    title: "Link de Teste",
+    url: "https://example.com",
+    desc: "Descrição automática de teste"
+  };
+
+  log(`🔄 Testando POST...\n📍 URL: ${url}\n📦 Enviando:\n${JSON.stringify(body, null, 2)}`);
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    log(`✅ Status: ${res.status}\n📦 Resposta:\n${JSON.stringify(data, null, 2)}`);
+  } catch (err) {
+    log(`❌ ERRO no POST: ${err}`);
+  }
+}
+
+log("🛰️ Sistema de Teste Carregado!");
+log("📝 Instruções:");
+log("   1. Verifique se a URL da API está correta");
+log("   2. Clique em 'Testar GET' ou 'Testar POST'");
+log("   3. Se der erro de CORS, hospede este arquivo online");
+log("──────────────────────────────");
+</script>
+</body>
+</html>
